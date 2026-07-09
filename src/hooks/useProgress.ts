@@ -43,6 +43,22 @@ export function useProgress() {
       setProgress((current) => ({ ...current, dayInLife: { ...current.dayInLife, [id]: true } })),
     saveFinalExamBest: (score: number) =>
       setProgress((current) => ({ ...current, finalExamBest: Math.max(current.finalExamBest, score) })),
+    recordStudySession: (minutes: number) =>
+      setProgress((current) => {
+        const today = new Date().toISOString().slice(0, 10);
+        return {
+          ...current,
+          studyMinutes: current.studyMinutes + minutes,
+          studyDates: current.studyDates.includes(today) ? current.studyDates : [...current.studyDates, today]
+        };
+      }),
+    recordSpeakingSession: () =>
+      setProgress((current) => ({ ...current, speakingSessions: current.speakingSessions + 1 })),
+    markVideoComplete: (id: string) =>
+      setProgress((current) => ({
+        ...current,
+        videoCompletions: current.videoCompletions.includes(id) ? current.videoCompletions : [...current.videoCompletions, id]
+      })),
     reset
   }), [reset, setProgress]);
 

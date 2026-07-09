@@ -49,7 +49,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
                     More
                     <span className="text-xs transition group-open:rotate-180">v</span>
                   </summary>
-                  <div className="absolute right-0 mt-2 w-56 rounded-lg border border-slate-200 bg-white p-2 shadow-soft">
+                  <div className="absolute right-0 mt-2 max-h-96 w-56 overflow-y-auto rounded-lg border border-slate-200 bg-white p-2 shadow-soft">
                     {secondaryNavItems.map((item) => (
                       <Link
                         key={item.href}

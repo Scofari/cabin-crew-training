@@ -4,7 +4,8 @@ import { useMemo, useState } from "react";
 import { AdvancedVocabularyCard } from "@/components/AdvancedVocabularyCard";
 import { AnnouncementCard } from "@/components/AnnouncementCard";
 import { Badge } from "@/components/Badge";
-import { advancedTrainingModules, advancedVocabulary } from "@/data/advancedVocabulary";
+import { advancedTrainingModules } from "@/data/advancedVocabulary";
+import { advancedVocabularyV2 } from "@/data/advancedVocabularyExpanded";
 import { advancedInterviewQuestions } from "@/data/advancedInterview";
 import { announcements } from "@/data/announcements";
 import type { AdvancedTrainingModuleId } from "@/lib/types";
@@ -20,10 +21,10 @@ export default function AdvancedTrainingPage() {
   const [visibleAnnouncements, setVisibleAnnouncements] = useState(12);
   const [visibleInterview, setVisibleInterview] = useState(8);
 
-  const categories = ["All", ...Array.from(new Set(advancedVocabulary.filter((card) => module === "all" || card.module === module).map((card) => card.category)))];
+  const categories = ["All", ...Array.from(new Set(advancedVocabularyV2.filter((card) => module === "all" || card.module === module).map((card) => card.category)))];
   const filteredVocabulary = useMemo(() => {
     const lower = query.toLowerCase();
-    return advancedVocabulary.filter((card) =>
+    return advancedVocabularyV2.filter((card) =>
       (module === "all" || card.module === module) &&
       (category === "All" || card.category === category) &&
       (!lower || `${card.term} ${card.definition} ${card.exampleSentence}`.toLowerCase().includes(lower))
@@ -62,7 +63,7 @@ export default function AdvancedTrainingPage() {
           <label className="font-bold">Category<select className="focus-ring mt-1 w-full rounded-md border border-slate-300 p-3" value={category} onChange={(event) => { setCategory(event.target.value); setVisibleVocabulary(PAGE_SIZE); }}>{categories.map((item) => <option key={item}>{item}</option>)}</select></label>
           <button className="focus-ring self-end rounded-md border border-slate-300 px-4 py-3 font-black" onClick={() => { setModule("all"); setCategory("All"); setQuery(""); setVisibleVocabulary(PAGE_SIZE); }}>Reset</button>
         </div>
-        <p className="mt-4 text-sm font-semibold text-slate-600">Showing {Math.min(visibleVocabulary, filteredVocabulary.length)} of {filteredVocabulary.length} vocabulary items. Full pack: {advancedVocabulary.length} cards.</p>
+        <p className="mt-4 text-sm font-semibold text-slate-600">Showing {Math.min(visibleVocabulary, filteredVocabulary.length)} of {filteredVocabulary.length} vocabulary items. Full pack: {advancedVocabularyV2.length} cards.</p>
       </section>
 
       <section className="grid gap-4 lg:grid-cols-2">

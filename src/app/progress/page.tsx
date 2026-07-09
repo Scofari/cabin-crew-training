@@ -2,6 +2,7 @@
 
 import { ReadinessScore } from "@/components/ReadinessScore";
 import { Badge } from "@/components/Badge";
+import { c1Readiness, weeklyStreak } from "@/lib/progress";
 import { useProgress } from "@/hooks/useProgress";
 
 export default function ProgressPage() {
@@ -23,10 +24,26 @@ export default function ProgressPage() {
             <Badge label={`${Object.keys(progress.scenarioAnswers).length} scenarios saved`} active />
             <Badge label={`${Object.keys(progress.interviewAnswers).length} interview answers`} active />
             <Badge label={`Best exam ${progress.finalExamBest}%`} active={progress.finalExamBest > 0} />
+            <Badge label={`${progress.speakingSessions} speaking sessions`} active />
+            <Badge label={`${progress.videoCompletions.length} videos completed`} active />
+            <Badge label={`${weeklyStreak(progress)} weekly sessions`} active />
+            <Badge label={`${Math.round(progress.studyMinutes / 60)} study hours`} active />
+          </div>
+          <div className="mt-6 grid gap-3 sm:grid-cols-2">
+            <div className="rounded-lg bg-slate-50 p-4">
+              <p className="text-xs font-black uppercase text-academy-red">Dubai readiness</p>
+              <p className="mt-2 text-3xl font-black">{scores.overall}%</p>
+            </div>
+            <div className="rounded-lg bg-slate-50 p-4">
+              <p className="text-xs font-black uppercase text-academy-red">C1 readiness</p>
+              <p className="mt-2 text-3xl font-black">{c1Readiness(progress)}%</p>
+            </div>
           </div>
           <h3 className="mt-6 font-black">Weak areas</h3>
           <p className="mt-2 text-slate-700">{weakAreas.length ? weakAreas.join(", ") : "Complete more practice to calculate weak areas."}</p>
-          <button className="focus-ring mt-6 rounded-md border border-red-200 px-4 py-3 font-black text-academy-red" onClick={reset}>Reset local progress</button>
+          <button className="focus-ring mt-6 rounded-md border border-red-200 px-4 py-3 font-black text-academy-red" onClick={reset}>
+            Reset local progress
+          </button>
         </section>
       </div>
     </div>

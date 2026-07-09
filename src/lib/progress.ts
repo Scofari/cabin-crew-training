@@ -14,6 +14,10 @@ export const emptyProgress: ProgressState = {
   phraseAttempts: {},
   dayInLife: {},
   finalExamBest: 0,
+  speakingSessions: 0,
+  studyMinutes: 0,
+  studyDates: [],
+  videoCompletions: [],
   streak: { lastStudyDate: "", count: 0 }
 };
 
@@ -76,4 +80,13 @@ export function weakAreas(progress: ProgressState) {
     .filter(([, score]) => Number(score) < 70)
     .sort((a, b) => Number(a[1]) - Number(b[1]))
     .map(([label]) => String(label));
+}
+
+export function weeklyStreak(progress: ProgressState) {
+  const weekAgo = Date.now() - 7 * 86400000;
+  return progress.studyDates.filter((date) => new Date(date).getTime() >= weekAgo).length;
+}
+
+export function c1Readiness(progress: ProgressState) {
+  return Math.min(100, Math.round((readinessScores(progress).overall + progress.speakingSessions * 2 + progress.studyMinutes / 12) / 3));
 }

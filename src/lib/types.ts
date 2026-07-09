@@ -141,6 +141,10 @@ export type ProgressState = {
   phraseAttempts: Record<string, string>;
   dayInLife: Record<string, boolean>;
   finalExamBest: number;
+  speakingSessions: number;
+  studyMinutes: number;
+  studyDates: string[];
+  videoCompletions: string[];
   streak: { lastStudyDate: string; count: number };
 };
 

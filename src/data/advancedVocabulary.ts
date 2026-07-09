@@ -46,7 +46,7 @@ export const advancedVocabulary: AdvancedVocabularyCard[] = Object.entries(modul
     const moduleKey = moduleId as AdvancedTrainingModuleId;
     const category = moduleCategories[moduleKey][index % moduleCategories[moduleKey].length];
     return {
-      id: `adv-${module}-${String(index + 1).padStart(3, "0")}`,
+      id: `adv-${moduleKey}-${String(index + 1).padStart(3, "0")}`,
       term,
       definition: `${term} is professional aviation or cabin crew terminology used to discuss ${category.toLowerCase()} topics in a precise way.`,
       pronunciation: pronounce(term),
