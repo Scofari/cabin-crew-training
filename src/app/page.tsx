@@ -5,7 +5,7 @@ import { Badge } from "@/components/Badge";
 import { ProgressBar } from "@/components/ProgressBar";
 import { ReadinessScore } from "@/components/ReadinessScore";
 import { StudyMission } from "@/components/StudyMission";
-import { c1Readiness, daysUntilDubaiTraining } from "@/lib/progress";
+import { c1Readiness, daysUntilDubaiTraining, dueTodayCount } from "@/lib/progress";
 import { useProgress } from "@/hooks/useProgress";
 
 export default function DashboardPage() {
@@ -39,7 +39,7 @@ export default function DashboardPage() {
         <p className="mt-3 max-w-3xl text-lg leading-8 text-slate-100">
           Build advanced aviation English, medical terminology, cabin systems vocabulary, listening confidence, and interview answers before Dubai training.
         </p>
-        <div className="mt-5 grid gap-3 sm:grid-cols-3">
+        <div className="mt-5 grid gap-3 sm:grid-cols-4">
           <div className="rounded-lg bg-white/10 p-4">
             <strong className="block text-3xl">{daysUntilDubaiTraining()}</strong>
             <span>days until October 21</span>
@@ -51,6 +51,10 @@ export default function DashboardPage() {
           <div className="rounded-lg bg-white/10 p-4">
             <strong className="block text-3xl">{c1Readiness(progress)}%</strong>
             <span>C1 readiness</span>
+          </div>
+          <div className="rounded-lg bg-white/10 p-4">
+            <strong className="block text-3xl">{dueTodayCount(progress)}</strong>
+            <span>flashcards due today</span>
           </div>
         </div>
       </section>

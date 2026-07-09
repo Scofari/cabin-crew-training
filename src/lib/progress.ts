@@ -90,3 +90,23 @@ export function weeklyStreak(progress: ProgressState) {
 export function c1Readiness(progress: ProgressState) {
   return Math.min(100, Math.round((readinessScores(progress).overall + progress.speakingSessions * 2 + progress.studyMinutes / 12) / 3));
 }
+
+export function dueTodayCount(progress: ProgressState) {
+  return Object.values(progress.flashcards).filter((review) => new Date(review.nextReviewDate).getTime() <= Date.now()).length;
+}
+
+export function vocabularyRetention(progress: ProgressState) {
+  const reviews = Object.values(progress.flashcards);
+  if (!reviews.length) return 0;
+  const retained = reviews.filter((review) => review.difficulty === "good" || review.difficulty === "easy").length;
+  return Math.round((retained / reviews.length) * 100);
+}
+
+export function listeningAccuracy(progress: ProgressState) {
+  const scores = Object.values(progress.listeningScores);
+  return scoreAverage(scores);
+}
+
+export function speakingPracticeMinutes(progress: ProgressState) {
+  return progress.speakingSessions * 5;
+}

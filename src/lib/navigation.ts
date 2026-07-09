@@ -10,6 +10,7 @@ export const navItems = [
   { href: "/progress", label: "Progress", short: "Stats" },
   { href: "/study-plan", label: "Study Plan", short: "Plan" },
   { href: "/advanced-training", label: "Advanced Training", short: "Adv" },
+  { href: "/fluency-academy", label: "Fluency Academy", short: "Flow" },
   { href: "/dubai-preparation", label: "Dubai Preparation", short: "Dubai" },
   { href: "/daily-vocabulary", label: "Daily Vocabulary", short: "DayV" },
   { href: "/video-learning", label: "Video Learning", short: "Video" },

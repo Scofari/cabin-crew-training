@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { c1Readiness, weeklyStreak } from "@/lib/progress";
+import { c1Readiness, listeningAccuracy, speakingPracticeMinutes, weeklyStreak } from "@/lib/progress";
 import { useProgress } from "@/hooks/useProgress";
 
 export default function CoachPage() {
@@ -28,6 +28,20 @@ export default function CoachPage() {
         <div className="card p-4">
           <p className="text-xs font-black uppercase text-academy-red">C1 readiness</p>
           <p className="mt-2 text-2xl font-black">{c1Readiness(progress)}%</p>
+        </div>
+      </section>
+      <section className="grid gap-4 md:grid-cols-3">
+        <div className="card p-4">
+          <p className="text-xs font-black uppercase text-academy-red">Listening accuracy</p>
+          <p className="mt-2 text-2xl font-black">{listeningAccuracy(progress)}%</p>
+        </div>
+        <div className="card p-4">
+          <p className="text-xs font-black uppercase text-academy-red">Speaking minutes</p>
+          <p className="mt-2 text-2xl font-black">{speakingPracticeMinutes(progress)}</p>
+        </div>
+        <div className="card p-4">
+          <p className="text-xs font-black uppercase text-academy-red">Dubai readiness</p>
+          <p className="mt-2 text-2xl font-black">{scores.overall}%</p>
         </div>
       </section>
       <section className="card p-5">

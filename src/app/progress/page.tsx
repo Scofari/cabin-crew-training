@@ -1,8 +1,8 @@
 "use client";
 
-import { ReadinessScore } from "@/components/ReadinessScore";
 import { Badge } from "@/components/Badge";
-import { c1Readiness, weeklyStreak } from "@/lib/progress";
+import { ReadinessScore } from "@/components/ReadinessScore";
+import { c1Readiness, listeningAccuracy, speakingPracticeMinutes, vocabularyRetention, weeklyStreak } from "@/lib/progress";
 import { useProgress } from "@/hooks/useProgress";
 
 export default function ProgressPage() {
@@ -37,6 +37,18 @@ export default function ProgressPage() {
             <div className="rounded-lg bg-slate-50 p-4">
               <p className="text-xs font-black uppercase text-academy-red">C1 readiness</p>
               <p className="mt-2 text-3xl font-black">{c1Readiness(progress)}%</p>
+            </div>
+            <div className="rounded-lg bg-slate-50 p-4">
+              <p className="text-xs font-black uppercase text-academy-red">Vocabulary retention</p>
+              <p className="mt-2 text-3xl font-black">{vocabularyRetention(progress)}%</p>
+            </div>
+            <div className="rounded-lg bg-slate-50 p-4">
+              <p className="text-xs font-black uppercase text-academy-red">Listening accuracy</p>
+              <p className="mt-2 text-3xl font-black">{listeningAccuracy(progress)}%</p>
+            </div>
+            <div className="rounded-lg bg-slate-50 p-4">
+              <p className="text-xs font-black uppercase text-academy-red">Speaking practice</p>
+              <p className="mt-2 text-3xl font-black">{speakingPracticeMinutes(progress)} min</p>
             </div>
           </div>
           <h3 className="mt-6 font-black">Weak areas</h3>
