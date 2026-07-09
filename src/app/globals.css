@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  background: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: #162033;
+  background:
+    radial-gradient(circle at top left, rgba(183, 121, 31, 0.08), transparent 34rem),
+    linear-gradient(180deg, #ffffff 0%, #f7f8fb 100%);
+  overflow-x: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.focus-ring {
+  @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-academy-gold focus-visible:ring-offset-2;
+}
+
+.card {
+  @apply rounded-lg border border-slate-200 bg-white shadow-soft;
+}
